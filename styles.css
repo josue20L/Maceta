@@ -1,0 +1,422 @@
+/* SOP Industrial - Estilos Principales */
+
+/* Reset y Variables */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #0f0f0f;
+    --bg-secondary: #1a1a1a;
+    --bg-tertiary: #1e1e1e;
+    --bg-quaternary: #161616;
+    --bg-input: #000;
+    --text-primary: #e0e0e0;
+    --text-secondary: #888;
+    --text-accent: #ffc107;
+    --accent-primary: #007bff;
+    --accent-secondary: #27ae60;
+    --accent-warning: #ff4500;
+    --accent-cyan: #00ffcc;
+    --border-primary: #333;
+    --border-secondary: #444;
+    --border-active: #007bff;
+    --success-color: #27ae60;
+    --success-border: #2ecc71;
+    --warning-color: #d35400;
+    --warning-border: #e67e22;
+}
+
+/* Body y Layout General */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* Navegación por Pestañas */
+.nav-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 15px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.tab-btn:hover {
+    background: var(--bg-tertiary);
+    border-color: var(--border-secondary);
+}
+
+.tab-btn.active {
+    background: var(--accent-primary);
+    color: white;
+    border-color: var(--accent-primary);
+}
+
+/* Contenido de Secciones */
+.content-section {
+    display: none;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.content-section.active {
+    display: block;
+}
+
+/* Panel de Controles */
+.controls {
+    background: var(--bg-tertiary);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border-primary);
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.controls label {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+/* Formularios y Inputs */
+input[type="number"] {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border-secondary);
+    background: var(--bg-input);
+    color: var(--success-color);
+    width: 80px;
+    text-align: center;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: border-color 0.3s ease;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 0 2px rgba(0, 255, 204, 0.2);
+}
+
+select {
+    padding: 10px;
+    background: var(--bg-input);
+    color: var(--accent-cyan);
+    border: 1px solid var(--border-secondary);
+    border-radius: 6px;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+select:focus {
+    outline: none;
+    border-color: var(--accent-cyan);
+}
+
+/* Botones */
+button {
+    padding: 10px 25px;
+    background: var(--success-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: var(--success-border);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* SECCIÓN 1: DISTRIBUCIÓN ORIGINAL */
+.dryer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* Solo para cuando es exactamente 1 bandeja */
+.dryer-grid.single-tray {
+    grid-template-columns: 1fr;
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 auto;
+    justify-items: center;
+}
+
+.tray {
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-primary);
+    padding: 12px;
+    border-radius: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Solo para cuando es exactamente 1 bandeja */
+.tray.single-tray {
+    width: 600px !important;
+    max-width: none !important;
+    margin: 0 auto;
+}
+
+.tray:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.tray-header {
+    font-size: 12px;
+    color: var(--text-accent);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-primary);
+    padding-bottom: 5px;
+    font-family: 'Courier New', monospace;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+}
+
+.cell {
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--bg-input);
+    border-radius: 3px;
+    border: 1px solid #222;
+    transition: all 0.2s ease;
+}
+
+.cell:hover {
+    transform: scale(1.1);
+    z-index: 1;
+}
+
+.cell.base {
+    background: var(--warning-color);
+    border-color: var(--warning-border);
+    box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.6);
+}
+
+.cell.relleno {
+    background: var(--success-color);
+    border-color: var(--success-border);
+    box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.6);
+}
+
+/* SECCIÓN 2: HORNO DINÁMICO */
+.oven-panel {
+    display: flex;
+    gap: 30px;
+    background: var(--bg-quaternary);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid var(--border-primary);
+    flex-wrap: wrap;
+}
+
+.oven-visual {
+    width: 220px;
+    background: var(--bg-input);
+    border: 4px solid var(--border-secondary);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-radius: 8px;
+}
+
+.rail {
+    width: 100%;
+    height: 6px;
+    background: var(--bg-secondary);
+    position: relative;
+    border-radius: 3px;
+    border: 1px solid var(--border-secondary);
+    transition: all 0.3s ease;
+}
+
+.rail.active {
+    background: var(--accent-warning);
+    box-shadow: 0 0 12px var(--accent-warning);
+    border-color: #ff9f43;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+.rail::before {
+    content: attr(data-label);
+    position: absolute;
+    left: -30px;
+    font-size: 10px;
+    color: var(--text-secondary);
+    top: -3px;
+    font-weight: 500;
+}
+
+.rail.active::before {
+    color: var(--text-accent);
+    font-weight: bold;
+}
+
+.pd-logic {
+    flex: 1;
+    min-width: 300px;
+}
+
+.pd-card {
+    background: var(--bg-input);
+    border-left: 5px solid var(--accent-cyan);
+    padding: 20px;
+    border-radius: 5px;
+    min-height: 250px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.pd-card h3 {
+    color: var(--accent-cyan);
+    margin: 0 0 15px 0;
+    font-size: 1.2em;
+}
+
+.pd-card p {
+    line-height: 1.6;
+    font-size: 1.1em;
+}
+
+.highlight {
+    color: var(--text-accent);
+    font-weight: bold;
+}
+
+/* Panel de Control de Horno */
+.control-panel {
+    background: var(--bg-secondary);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border-primary);
+}
+
+.control-panel label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .nav-tabs {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .controls input {
+        width: 100%;
+        max-width: 200px;
+        margin: 0 auto;
+    }
+    
+    .oven-panel {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .oven-visual {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .dryer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .tray-header {
+        font-size: 10px;
+    }
+    
+    .cell {
+        border-radius: 2px;
+    }
+    
+    .controls {
+        padding: 15px;
+    }
+}
+
+/* Animaciones y Transiciones */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Estados de Validación */
+input:invalid {
+    border-color: #e74c3c;
+    box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.2);
+}
+
+input:valid {
+    border-color: var(--success-border);
+}
+
+/* Utilidades */
+.text-center { text-align: center; }
+.text-small { font-size: 0.9em; }
+.mb-10 { margin-bottom: 10px; }
+.mt-10 { margin-top: 10px; }

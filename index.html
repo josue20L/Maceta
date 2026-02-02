@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOP Industrial: Distribución y PD</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('tab-dist', this)" aria-label="Ir a sección de distribución de carga">1. DISTRIBUCIÓN DE CARGA</button>
+        <button class="tab-btn" onclick="switchTab('tab-oven', this)" aria-label="Ir a sección de control de horno">2. CONTROL DE HORNO (PD)</button>
+    </div>
+
+    <div class="controls">
+        <label for="totalInput">Macetas: </label>
+        <input type="number" id="totalInput" placeholder="Ingresa cantidad de macetas" min="1" max="800" onchange="ejecutarTodo()" aria-label="Número total de macetas">
+        <button id="genBtn" onclick="ejecutarTodo()" aria-label="Actualizar plan de distribución">ACTUALIZAR PLAN</button>
+    </div>
+
+    <div id="tab-dist" class="content-section active">
+        <div id="dryer" class="dryer-grid"></div>
+    </div>
+
+    <div id="tab-oven" class="content-section">
+        <div class="oven-panel">
+            <div id="visualHorno" class="oven-visual"></div>
+            <div class="pd-logic">
+                <div class="control-panel">
+                    <label for="horaPD">Hora actual del proceso: </label>
+                    <select id="horaPD" onchange="updatePD()" aria-label="Seleccionar hora del proceso">
+                        <option value="0">T=0h (Carga)</option>
+                        <option value="1">T=1h (Giro 180°)</option>
+                        <option value="2">T=2h (SALTO + GIRO)</option>
+                        <option value="3">T=3h (Giro Final)</option>
+                        <option value="4">T=4h (Descarga)</option>
+                    </select>
+                </div>
+                <div class="pd-card">
+                    <h3>Programación Dinámica de Secado</h3>
+                    <p id="pdMsg" style="line-height: 1.6; font-size: 1.1em;"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
